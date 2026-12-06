@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/ask.js": { "maxDuration": 60 },
+    "api/market.js": { "maxDuration": 30 },
+    "api/quotes.js": { "maxDuration": 30 },
+    "api/news.js": { "maxDuration": 20 }
+  }
+}

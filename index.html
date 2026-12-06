@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nifty Blue-Chip Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful research desk note — finding first, exact numbers, sources on every figure.
+   IDEA: a broker's stock scorecard you can re-weight yourself.
+   PICTURE: Nifty 2026 path (crash → low → rebound) beside a live-ranked watchlist.
+   COLOUR+TYPE: black/white plus one mint field; Space Grotesk headings, Inter body.
+   LAYOUT: mint market band, then scorecard, crash lesson, guide, app blueprint, sources. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:light-dark(#b8f5d0,#123d27);--mintInk:light-dark(#0b0b0b,#b8f5d0);--red:light-dark(#b3261e,#ff8a80);--grn:light-dark(#0b6b3a,#6ee7a8);--card:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+.nav{display:flex;gap:18px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--bg)}
+.nav a{text-decoration:none;flex:none;padding:10px 0}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{background:var(--mint);color:var(--mintInk)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kpi b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px}
+.hero .fig{min-height:360px;background:light-dark(#ffffff88,#00000033);border-radius:6px}
+.warn{border:1.5px solid currentColor;padding:12px 14px;border-radius:6px;font-size:14px;margin-top:8px}
+</style>
+<nav class="nav scroll"><a href="#direction">Up or down?</a><a href="#today">Today</a><a href="#market">Market</a><a href="#etf">ETFs &amp; gold</a><a href="#news">News</a><a href="#ask">Ask Claude</a><a href="#scorecard">Scorecard</a><a href="#crash">Crash lesson</a><a href="#learn">Learn</a><a href="#buffett">Buffett checklist</a><a href="#app">How it works</a><a href="#sources">Sources</a></nav>
+
+<style>
+.dir{background:#0b0b0b;color:#f2f2f2}
+.dir a{color:inherit}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dcard{border:1.5px solid currentColor;border-radius:6px;padding:14px}
+.dcard .lab{font-size:13px;opacity:.8}
+.dcard b{display:block;font:700 clamp(22px,2.6vw,28px)/1.1 "Space Grotesk",sans-serif;margin:4px 0}
+.up{color:#6ee7a8}.down{color:#ff8a80}.side{color:#f2d27a}
+.verdict{background:var(--mint);color:#0b0b0b;border-radius:6px;padding:16px 18px;margin-top:6px}
+.verdict b.big{font:700 clamp(24px,3vw,34px)/1.1 "Space Grotesk",sans-serif;display:block;margin-bottom:6px}
+.days{display:flex;gap:6px;align-items:flex-end;margin-top:16px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.days i{display:block;width:100%;border-radius:4px 4px 0 0}
+</style>
+<section class="band dir" id="direction"><div class="wrap">
+<p class="small" style="margin:0;opacity:.8" id="dirAsOf">Market direction</p>
+<h1 id="dirH" style="margin-top:6px">Market direction</h1>
+<div class="dgrid" id="dgrid"></div>
+<div class="verdict" id="verdict"></div>
+<p class="small" style="opacity:.8;margin-top:12px">Nobody can reliably predict how many days a move will last. This panel reads the trend from moving averages, momentum (RSI) and analysts' support/resistance, then tells you which level would confirm the next move. Sources in the Sources section.</p>
+</div></section>
+<header class="band hero" id="market"><div class="wrap hgrid">
+<div>
+<h1 id="headline">Nifty is back near its record after a 16% fall. Bargains are now in the sectors that didn't recover.</h1>
+<p>2026 was a crash-and-rebound year: the Nifty fell from its 5 Jan record of 26,373 to 22,180 on 8 Oct, then November brought record foreign buying and the biggest monthly gain in years. Prices on this site load live each time you open it (free data, may be delayed about 15 minutes).</p>
+<div class="kpis" id="kpis"></div>
+<p class="small"><span id="asof"></span> <button id="refresh" style="min-height:36px;margin-left:6px">Refresh</button></p>
+<div class="warn">Educational research, not investment advice. I'm not a SEBI-registered advisor. Prices change daily; recheck every number before you buy.</div>
+</div>
+<div><div class="fig" id="nifty"><svg></svg></div><p class="small" style="margin:.5em 0 0">Key Nifty closes only, joined by straight lines (not daily data). Sources [1][2][5][6].</p></div>
+</div></header>
+
+<style>
+.today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:860px){.today{grid-template-columns:minmax(0,1fr)}}
+.sig{font:700 clamp(28px,4vw,44px)/1.05 "Space Grotesk",sans-serif;margin:.2em 0}
+.meter{display:grid;gap:10px;margin:14px 0}.meter>div{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.meter .bar{height:12px}.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.tr div{border:1.5px solid var(--ink);border-radius:6px;padding:10px}.tr div.on{background:var(--mint);color:var(--mintInk)}
+.tr b{display:block;font:700 20px "Space Grotesk",sans-serif;white-space:nowrap}
+.mix{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0}.mix span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0b0b0b;white-space:nowrap;overflow:hidden}
+</style>
+<section class="band" id="today"><div class="wrap today">
+<div>
+<p class="small mute" style="margin:0">Today's investing signal</p>
+<div class="sig" id="sig"></div>
+<p id="sigWhy"></p>
+<div class="meter" id="meter"></div>
+<h3 style="margin-top:18px">Staged buy levels for the Nifty (from the record)</h3>
+<div class="tr" id="tranches"></div>
+<p class="small mute">Buy one-third of your planned lump sum at each level, in index ETFs or the top-scored stocks below. Keep SIPs running regardless.</p>
+</div>
+<div>
+<h3>Best time to place orders</h3>
+<ul>
+<li><b>12:00–2:00 PM IST</b> is a sensible window: the opening rush (9:15–9:45) and closing swings (3:00–3:30) tend to be the most volatile. Use <b>limit orders</b>, not market orders.</li>
+<li><b>Monthly</b>: run your SIP on a fixed date; trying to time the exact day adds little over years.</li>
+<li><b>Big dips</b>: the staged levels on the left matter far more than the hour of the day.</li>
+</ul>
+<p class="small mute">General trading practice, not a guarantee. Market hours: 9:15 AM–3:30 PM IST, Mon–Fri, except NSE holidays.</p>
+<h3 style="margin-top:18px">Example mix for a beginner (₹ budget)</h3>
+<div class="mix" id="mix"></div>
+<p class="small mute" id="mixTxt"></p>
+<label for="amt" class="small">Your monthly amount (₹)</label>
+<input id="amt" type="number" inputmode="numeric" value="10000" min="500" step="500" style="font-size:16px;min-height:44px;width:100%;max-width:240px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)">
+<div id="mixAmt" style="margin-top:10px"></div>
+</div>
+</div></section>
+
+<style>.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}.gold{background:var(--card);border-radius:6px;padding:16px}.gold b.big{display:block;font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}</style>
+<section class="band" id="etf" style="border-top:1px solid var(--line)"><div class="wrap grid2">
+<div><h2>ETFs: the simplest way to own the market</h2>
+<p>An ETF trades like a share but holds a whole basket. For most people, a Nifty ETF SIP plus a slice of gold beats picking stocks.</p>
+<div class="scroll"><table class="stack" id="etft"><thead><tr><th>ETF</th><th>What it holds</th><th class="n">Price ₹</th><th>As of</th><th>Expense</th></tr></thead><tbody></tbody></table></div></div>
+<div class="gold" id="goldbox"></div>
+</div></section>
+
+<style>.news{list-style:none;padding:0;margin:0;display:grid;gap:0}.news li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}.pill{font-size:12px;font-weight:600;padding:3px 8px;border-radius:10px;white-space:nowrap}.pill.pos{background:var(--mint);color:var(--mintInk)}.pill.neg{background:light-dark(#fde2df,#4a1612);color:var(--red)}@media(max-width:600px){.news li{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="news" style="background:var(--card)"><div class="wrap">
+<h2 id="sentH">News and sentiment</h2>
+<div class="meter" style="max-width:560px"><div><span>Sentiment</span><div class="bar"><i id="sentBar"></i></div><b id="sentVal"></b></div></div>
+<ul class="news" id="newsl"></ul>
+<h3 style="margin-top:24px">Data status</h3>
+<ul id="log" class="small"></ul>
+</div></section>
+<style>.ask textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}.ans{white-space:pre-wrap;background:var(--card);border-radius:6px;padding:16px;margin-top:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}</style>
+<section class="band ask" id="ask"><div class="wrap grid2">
+<div><h2>Ask Claude for deeper research</h2>
+<p>Claude searches the web live and answers with sources: a stock's latest results, why the market moved today, what a news item means for you.</p>
+<div class="chips" id="chips"></div>
+<label for="q" class="small">Your question</label>
+<textarea id="q" placeholder="Is Infosys a good long-term buy after the 2026 fall?"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><input id="code" type="password" placeholder="Access code (if set)" style="font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);max-width:220px"><button id="askBtn" aria-pressed="true">Ask Claude</button></div>
+<div id="ans" class="ans" hidden></div></div>
+<div><h3>Today's brief from Claude</h3><p class="small mute">Written by Claude from a fresh web search, refreshed about every 6 hours.</p><button id="briefBtn">Show today's brief</button><div id="brief" class="ans" hidden></div></div>
+</div></section>
+<style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.why div{border-top:2px solid var(--ink);padding-top:10px}</style>
+<section class="band"><div class="wrap">
+<h2>What moved the market in 2026</h2>
+<div class="why">
+<div><h3>War and oil</h3><p>West Asia conflict pushed Brent near $114 by late October; crude falling later fuelled the rebound. <sup>[7][2]</sup></p></div>
+<div><h3>Rate hikes</h3><p>RBI hiked in October (first since 2023) to 5.50%, then 50 bp more to 6.00% on 4 Dec, while raising its FY27 GDP forecast to 7.5%. <sup>[7][4][8]</sup></p></div>
+<div><h3>FIIs came back</h3><p>After 16 straight months of foreign selling (Jul 2025 – Oct 2026), November saw record buying of about ₹1.12 lakh crore. <sup>[9][2]</sup></p></div>
+<div><h3>IT under AI pressure</h3><p>Nifty IT had its worst month since 2008 in February on AI-disruption fears; TCS was down 33% in 2026 by June. <sup>[10][11]</sup></p></div>
+</div>
+<p class="mute">What to watch next: crude oil, further RBI hikes (stance is "calibrated tightening"), FII flows, and Q3 results in January. <sup>[4]</sup></p>
+</div></section>
+
+<style>
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;background:var(--card);padding:16px;border-radius:6px;margin:16px 0}
+.ctl label{font-size:13px;display:block}.ctl input[type=range]{width:100%;height:44px;accent-color:var(--grn)}
+.ctl output{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+.bar{height:10px;background:var(--line);border-radius:5px;min-width:70px}.bar i{display:block;height:100%;background:var(--grn);border-radius:5px}
+.tag{font-size:12px;padding:2px 7px;border-radius:10px;background:var(--mint);color:var(--mintInk);white-space:nowrap}
+.tag.no{background:var(--line);color:var(--mute)}
+</style>
+<section class="band" id="scorecard" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>50-stock scorecard: re-weight it your way</h2>
+<p>50 large caps scored 0–100 on five Buffett-style factors. Move the sliders and the ranking updates. "10% check" asks a simple question: does past 5-year profit growth (capped at 15%) plus dividend yield reach 10% a year? It's a rough screen, not a forecast.</p>
+<div class="ctl" id="ctl"></div>
+<div class="btns"><button data-p="buffett" aria-pressed="true">Buffett balance</button><button data-p="value">Deep value</button><button data-p="crash">Crash bargains</button><button data-p="income">Dividend income</button>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="only10" style="width:20px;height:20px"> Only show passes on 10% check</label></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th class="n">Price ₹</th><th class="n">P/E</th><th class="n">ROE/ROCE %</th><th class="n">5y profit CAGR</th><th class="n">Div %</th><th class="n">Below 52w high</th><th>Score</th><th>10% check</th><th class="n">+10% level ₹</th><th>Buy today?</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute"><span id="stockSrc"></span> Lenders and insurers use ROE (ROCE isn't meaningful for them); others use ROCE. Price and 52-week high/low are live; P/E and dividend yield are adjusted to the live price from the last reported earnings. HDFC Bank and Kotak prices reflect post-bonus/split share counts.</p>
+<details style="margin-top:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>How the score is built</b></summary>
+<ul>
+<li><b>Quality</b> – ROE (lenders) or ROCE (others): 10% → 0 points, 30%+ → 100.</li>
+<li><b>Growth</b> – 5-year compounded profit growth: 0% → 0, 25%+ → 100.</li>
+<li><b>Value</b> – P/E: 60 → 0, 12 or lower → 100. Blended 50/50 with PEG (P/E ÷ growth): 3 → 0, 1 or lower → 100.</li>
+<li><b>Margin of safety</b> – % below 52-week high: 0% → 0, 30%+ → 100.</li>
+<li><b>Income</b> – dividend yield: 0% → 0, 4%+ → 100.</li>
+</ul></details>
+</div></section>
+
+<style>.crash{background:var(--card)}.fig2{min-height:520px}</style>
+<section class="band crash" id="crash"><div class="wrap">
+<h2>The crash lesson: quality bought near the 52-week low is up 16–54%</h2>
+<p>You asked about buying blue chips during the crash. The chart below shows how far each stock has moved from its 52-week low (the black dot) to today's price (the bar end) and how much room is left to the 52-week high. The chart lists the 15 stocks still closest to their lows — that is where crash-era prices remain. Check the "Buy today?" column before acting: some are cheap for a reason.</p>
+<div class="fig fig2" id="range"><svg></svg></div>
+<p class="small mute">The 15 stocks (of 50) sitting closest to their 52-week low. Bar = 52-week low → high. Dot = current price. Data [12].</p>
+<h3 style="margin-top:22px">Crash-buying rules that work</h3>
+<ol>
+<li><b>Keep a cash reserve</b> (say 20–30% of your equity budget) in a liquid fund for falls. You can't buy the dip with money that's already invested.</li>
+<li><b>Buy in tranches</b>: e.g. one-third when the Nifty is 10% off its high, one-third at 15%, one-third at 20%. October 2026's low was about 16% off the record. <sup>[2]</sup></li>
+<li><b>Only quality</b>: high ROE/ROCE, low debt, consistent profits. A cheap weak company can stay cheap.</li>
+<li><b>No leverage, no F&amp;O</b> in a crash. Margin calls force you to sell at the bottom.</li>
+<li><b>Ask why it fell</b>. Market-wide panic (oil, war) is a buying chance; a business problem (like AI pressure on IT services) needs more homework first. <sup>[11]</sup></li>
+</ol>
+</div></section>
+
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.cards>div{border:1px solid var(--line);border-radius:6px;padding:16px}</style>
+<section class="band" id="learn"><div class="wrap">
+<h2>Learn the basics in one page</h2>
+<div class="cards">
+<div><h3>Indices</h3><p>The Nifty 50 (NSE) and Sensex (BSE, 30 stocks) track India's biggest companies. "Market up 1%" usually means the Nifty rose 1%.</p></div>
+<div><h3>P/E ratio</h3><p>Price ÷ earnings per share. A P/E of 20 means you pay ₹20 for ₹1 of yearly profit. Compare within a sector: banks trade lower than FMCG.</p></div>
+<div><h3>ROE and ROCE</h3><p>How much profit a company makes on shareholders' money (ROE) or all capital (ROCE). Above 15% consistently is good; above 20% is excellent.</p></div>
+<div><h3>PEG</h3><p>P/E ÷ profit growth rate. Under 1 suggests growth is cheap; over 2 means you're paying a lot for it.</p></div>
+<div><h3>Margin of safety</h3><p>Buy below what a business is worth, so a mistake doesn't ruin you. The % below 52-week high is a crude proxy.</p></div>
+<div><h3>What "10% a year" really needs</h3><p>Long-run stock return ≈ earnings growth + dividend yield ± change in P/E. A stock growing profits 9% with a 2% dividend can deliver ~11% if its P/E holds. If the P/E falls, returns fall too.</p></div>
+<div><h3>SIP vs lump sum</h3><p>A monthly SIP into an index fund averages your price automatically and is the best default for beginners. Use stock picks for a smaller satellite portion.</p></div>
+<div><h3>Diversify</h3><p>Hold 10–15 stocks across 5+ sectors, max ~10% in any one stock. In 2026, an all-IT portfolio lost far more than the Nifty. <sup>[11]</sup></p></div>
+<div><h3>Tax (check current rules)</h3><p>Shares held over 12 months pay long-term capital gains tax; under 12 months pay short-term. The government has signalled it may revisit LTCG on shares, so verify rates before selling. <sup>[7]</sup></p></div>
+</div></div></section>
+
+<style>.chk{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.chk li{display:flex;gap:10px;align-items:flex-start;background:var(--card);padding:12px;border-radius:6px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--grn);margin-top:2px}</style>
+<section class="band" id="buffett" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>Buffett checklist: tick it before every buy</h2>
+<p class="mute">Your ticks stay in this browser only.</p>
+<ul class="chk" id="chk"></ul>
+<p id="chkres" style="font-weight:600"></p>
+</div></section>
+
+<style>.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:18px 0}.flow div{padding:14px;border:1.5px solid var(--ink);margin:-0.75px;background:var(--bg)}.flow div:nth-child(odd){background:var(--mint);color:var(--mintInk)}pre{background:var(--card);padding:14px;border-radius:6px;font-size:13px;line-height:1.45}</style>
+<section class="band" id="app"><div class="wrap">
+<h2>How this site gets its data</h2>
+<div class="flow">
+<div><b>Live prices</b><br>Nifty, Sensex, Bank Nifty, India VIX, all 50 stocks, ETFs, gold, silver, USD/INR and Brent, fetched free from Yahoo Finance each time you open the page (may lag ~15 min).</div>
+<div><b>Trend signals</b><br>5/10/20/50/200-day averages, 14-day RSI and pivot levels are calculated from Nifty's daily closes, so the "Up or down?" panel is always current.</div>
+<div><b>News</b><br>Latest headlines from Economic Times, Livemint, Business Standard, Moneycontrol and Google News feeds, each tagged positive or negative.</div>
+<div><b>Fundamentals</b><br>Quality, growth and earnings from Screener.in, kept in <code>fundamentals.json</code>. P/E and dividend yield move with the live price; refresh the file each quarter after results.</div>
+<div><b>Claude</b><br>Only when you ask: deep research on a stock or news item, and a daily brief, using live web search.</div>
+</div>
+<p class="small mute">Never let any app place trades automatically. This site only reads data.</p>
+<button id="copy" hidden>Copy</button><pre id="code" hidden></pre>
+</div></section>
+
+<style>#sources ol{font-size:14px;columns:2 320px;column-gap:32px}#sources li{break-inside:avoid;margin-bottom:6px}</style>
+<footer class="band" id="sources" style="background:var(--card)"><div class="wrap">
+<h2>Sources</h2>
+<ol>
+<li><a href="https://insights.dsij.in/hi/dsijarticledetail/closing-bell-sensex-nifty-50-snap-3-day-losing-streak-psu-banks-and-it-lead-rally-60789">DSIJ – Closing bell, 4 Dec 2026</a></li>
+<li><a href="https://dailyfinancial.in/nifty-50-roars-back-from-its-2026-low-5-big-triggers-behind-the-rally/">Daily Financial – Nifty roars back from 2026 low</a></li>
+<li><a href="https://insights.dsij.in/dsijarticledetail/dalal-street-starts-december-on-weak-note-sensex-falls-538-points-nifty-50-down-257-60720">DSIJ – Dalal Street starts December weak (Nov +13.43%)</a></li>
+<li><a href="https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html">Moneylife – RBI raises repo to 6%</a></li>
+<li><a href="https://khanlist.com/story/nifty-reclaims-26000-erases-2026-losses-as-record-fpi-263b6241">Khanlist – Nifty reclaims 26,000 (30 Nov close)</a></li>
+<li><a href="https://www.zeebiz.com/market-news/news-stock-market-crash-sensex-hits-2026-low-nifty-below-22300-rs-87-lakh-crore-investor-wealth-wiped-out-403200">Zee Business – Sensex hits 2026 low, 1 Oct</a></li>
+<li><a href="https://trendlyne.com/posts/5930604/war-oil-and-rate-hikes-why-the-nifty-fell-in-2026">Trendlyne – War, oil and rate hikes: why the Nifty fell in 2026</a></li>
+<li><a href="https://www.goodreturns.in/news/rbi-december-policy-2026-rate-increased-to-gdp-growth-forecast-upgraded-to-7-5-amid-inflation-concer-1551405.html">GoodReturns – RBI raises FY27 GDP forecast to 7.5%</a></li>
+<li><a href="https://lapaasvoice.com/nifty-up-12-3-in-november-on-track-for-biggest-monthly-gain-in-six-years">Lapaas Voice – Nifty's November rally and FII reversal</a></li>
+<li><a href="https://www.businesstoday.in/markets/stocks/story/from-52-week-high-to-52-week-low-nifty-it-tanks-us-iran-war-ai-disruption-520899-2026-03-17">Business Today – Nifty IT worst month since 2008</a></li>
+<li><a href="https://www.businesstoday.in/amp/markets/stocks/story/tcs-hcl-tech-infosys-wipro-among-top-it-losers-as-nifty-it-tumbles-24-in-2026-535530-2026-06-08">Business Today – Nifty IT down 24% in 2026 (June)</a></li>
+<li><a href="https://www.screener.in/">Screener.in company pages</a> (e.g. <a href="https://www.screener.in/company/TCS/consolidated/">TCS</a>, <a href="https://www.screener.in/company/HDFCBANK/consolidated/">HDFC Bank</a>), 4 Dec 2026 close</li>
+</ol>
+<h3 style="margin-top:18px">Latest market data sources</h3><ol id="mktsrc" style="columns:2 320px;font-size:14px"></ol><p class="small mute">Built 6 Dec 2026. Not investment advice; consult a SEBI-registered investment adviser for personal recommendations.</p>
+</div></footer>
+
+<script>{
+let S=[];
+const cl=(x,a,b)=>Math.max(0,Math.min(100,(x-a)/(b-a)*100));
+const F={q:["Quality",r=>cl(r[7],10,30)],g:["Growth",r=>cl(r[9],0,25)],v:["Value",r=>(cl(60-r[6],0,48)+cl(3-r[6]/Math.max(r[9],1),0,2))/2],m:["Margin of safety",r=>cl((1-r[3]/r[4])*100,0,30)],i:["Income",r=>cl(r[10],0,4)]};
+const P={buffett:{q:30,g:20,v:25,m:15,i:10},value:{q:20,g:10,v:45,m:20,i:5},crash:{q:30,g:10,v:15,m:40,i:5},income:{q:25,g:10,v:20,m:10,i:35}};
+let W={...P.buffett};
+try{const s=JSON.parse(localStorage.getItem("w")||"null");if(s)W=s}catch(e){}
+const ctl=document.getElementById("ctl");
+ctl.innerHTML=Object.keys(F).map(k=>`<label for="w_${k}">${F[k][0]} weight: <output id="o_${k}">${W[k]}</output></label><input type="range" id="w_${k}" min="0" max="50" value="${W[k]}">`).map(x=>`<div>${x}</div>`).join("");
+const fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:n<100?1:0});
+const tb=document.querySelector("#tbl tbody"),only=document.getElementById("only10");
+let TREND="up";
+function buyCall(sc,below){let t,c;
+ if(sc>=60&&below>=10){t=TREND==="down"?"Small buy, in parts":"Buy zone";c=""}
+ else if(sc>=60){t="Good stock, wait for 5–10% dip";c="no"}
+ else if(sc<40){t="Avoid for now";c="no"}
+ else if(below>=15){t="Watch: cheap, check why";c="no"}
+ else{t="Hold / watch";c="no"}
+ return `<span class="tag ${c}">${t}</span>`}
+function render(){
+ const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;
+ let rows=S.map(r=>{const sc=Object.keys(F).reduce((a,k)=>a+F[k][1](r)*W[k],0)/tot;const exp=Math.min(r[9],15)+r[10];return{r,sc,exp}}).sort((a,b)=>b.sc-a.sc);
+ if(only.checked)rows=rows.filter(x=>x.exp>=10);
+ tb.innerHTML=rows.map((x,i)=>{const r=x.r,below=(1-r[3]/r[4])*100;return`<tr><td>${i+1}</td><td><b>${esc(r[1])}</b> <span class="mute small">${esc(r[0])}</span>${r[11]==null?"":` <span class="small" style="color:${r[11]>=0?"var(--grn)":"var(--red)"}">${r[11]>=0?"+":""}${r[11]}%</span>`}</td><td>${r[2]}</td><td class="n">${fmt(r[3])}</td><td class="n">${r[6]}</td><td class="n">${r[7]} <span class="mute small">${r[8]}</span></td><td class="n">${r[9]}%</td><td class="n">${r[10]}%</td><td class="n">${below.toFixed(1)}%</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${x.sc.toFixed(0)}%"></i></div><b>${x.sc.toFixed(0)}</b></div></td><td><span class="tag ${x.exp>=10?"":"no"}">${x.exp>=10?"Pass":"Below"} · ~${x.exp.toFixed(1)}%</span></td><td class="n">${fmt(r[3]*1.1)}</td><td>${buyCall(x.sc,below)}</td></tr>`}).join("")||`<tr><td colspan="13">No stock passes with this filter.</td></tr>`;
+ try{localStorage.setItem("w",JSON.stringify(W))}catch(e){}
+}
+for(const k of Object.keys(F)){const el=document.getElementById("w_"+k);el.addEventListener("input",()=>{W[k]=+el.value;document.getElementById("o_"+k).textContent=el.value;document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed","false"));render()})}
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{W={...P[b.dataset.p]};for(const k in W){document.getElementById("w_"+k).value=W[k];document.getElementById("o_"+k).textContent=W[k]}document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render()}));
+only.addEventListener("change",render);
+
+// Nifty path chart
+let N=[["5 Jan",0,26373.2,"Record"],["1 Oct",269,22400,""],["8 Oct",276,22179.9,"2026 low"],["20 Nov",319,25800.6,""],["30 Nov",329,26150.55,""],["4 Dec",333,25698.9,"Now"]];
+const ns=document.querySelector("#nifty svg");
+const drawN=()=>{const W2=ns.clientWidth,H=ns.clientHeight,p={l:52,r:18,t:22,b:34};const x=d=>p.l+d/335*(W2-p.l-p.r),y=v=>p.t+(27000-v)/(27000-21500)*(H-p.t-p.b);
+ const ticks=[22000,23000,24000,25000,26000,27000];const pts=N.map(n=>`${x(n[1])},${y(n[2])}`).join(" ");
+ let s=ticks.map(t=>`<line x1="${p.l}" x2="${W2-p.r}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" stroke-opacity=".15"/><text x="${p.l-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="currentColor">${(t/1000)}k</text>`).join("");
+ s+=`<polyline points="${p.l},${H-p.b} ${pts} ${x(333)},${H-p.b}" fill="currentColor" fill-opacity=".08" stroke="none"/><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+ s+=`<line x1="${p.l}" x2="${W2-p.r}" y1="${y(26373.2)}" y2="${y(26373.2)}" stroke="currentColor" stroke-dasharray="4 4"/>`;
+ s+=N.map((n,i)=>`<circle cx="${x(n[1])}" cy="${y(n[2])}" r="4.5" fill="currentColor"/>`+(n[3]&&(W2>420||i!==1)?`<text x="${Math.min(x(n[1])+(i?-8:8),W2-p.r-4)}" y="${y(n[2])+(n[3]==="2026 low"?20:-10)}" text-anchor="${i?"end":"start"}" font-size="12" font-weight="600" fill="currentColor">${n[3]} ${fmt(n[2])}</text>`:"")).join("");
+ s+=[["Jan",0],["Apr",86],["Jul",177],["Oct",269],["Dec",330]].map(m=>`<text x="${x(m[1])}" y="${H-12}" font-size="12" text-anchor="middle" fill="currentColor">${m[0]}</text>`).join("");
+ ns.innerHTML=s};
+const roN=new ResizeObserver(drawN);roN.observe(ns);
+
+// 52-week range chart
+const rs=document.querySelector("#range svg");
+const drawR=()=>{const W2=rs.clientWidth,H=rs.clientHeight,lab=W2<520?96:160,p={l:lab,r:70,t:10};const rows=[...S].map(r=>({r,pos:(r[3]-r[5])/(r[4]-r[5])})).sort((a,b)=>a.pos-b.pos).slice(0,15);const rh=(H-p.t-10)/rows.length;const bw=W2-p.l-p.r;
+ rs.innerHTML=rows.map((o,i)=>{const r=o.r,y=p.t+i*rh+rh/2,cx=p.l+o.pos*bw,up=(r[3]/r[5]-1)*100;return`<text x="${p.l-8}" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor">${W2<520?r[0]:r[1]}</text><rect x="${p.l}" y="${y-5}" width="${bw}" height="10" rx="5" fill="currentColor" fill-opacity=".15"/><rect x="${p.l}" y="${y-5}" width="${Math.max(o.pos*bw,2)}" height="10" rx="5" fill="var(--grn)"/><circle cx="${cx}" cy="${y}" r="6" fill="currentColor"/><text x="${W2-p.r+8}" y="${y+4}" font-size="12" fill="currentColor">+${up.toFixed(0)}% off low</text>`}).join("")};
+let roR=null;
+
+// checklist
+const C=["I understand how this business makes money","ROE or ROCE above 15% for 5+ years","Debt is low (or it's a well-run bank/NBFC)","Profits grew steadily, not one lucky year","Management is honest; promoters aren't pledging shares","It has a moat: brand, scale, network or low cost","P/E is reasonable vs its own history and sector","I'm buying below fair value (margin of safety)","I'd be happy holding it 5+ years if the market closed","This position is under 10% of my portfolio"];
+let ck={};try{ck=JSON.parse(localStorage.getItem("ck")||"{}")}catch(e){}
+const ul=document.getElementById("chk"),res=document.getElementById("chkres");
+ul.innerHTML=C.map((c,i)=>`<li><input type="checkbox" id="c${i}" ${ck[i]?"checked":""}><label for="c${i}">${c}</label></li>`).join("");
+const upd=()=>{const n=C.filter((_,i)=>ck[i]).length;res.textContent=`${n} of ${C.length} ticked. `+(n>=8?"Passes the checklist.":"Keep researching before buying.")};
+ul.addEventListener("change",e=>{ck[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem("ck",JSON.stringify(ck))}catch(_){}upd()});upd();
+
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https:\/\//.test(u||"")?esc(u):"#";
+const sgn=n=>(n>0?"+":"")+n;
+function boot(D){
+ const m=D.market;
+ S=D.stocks.map(o=>[o.t,o.n,o.s,o.p,o.hi,o.lo,o.pe,o.q,o.qt,o.g,o.dy,o.chg]);
+ document.getElementById("stockSrc").innerHTML=`Live prices: Yahoo Finance. Fundamentals: <a href="${url(D.stocksSrc.u)}">${esc(D.stocksSrc.t)}</a>.`;
+ if(!roR){roR=new ResizeObserver(drawR);roR.observe(rs)}else drawR();
+ // hero
+ const dist=(1-m.nifty/m.record)*100;
+ document.getElementById("kpis").innerHTML=[
+  [fmt(m.nifty),`Nifty 50 (${sgn(m.niftyChg)}%)`],[fmt(m.bankNifty),`Bank Nifty (${sgn(m.bankNiftyChg)}%)`],
+  [dist.toFixed(1)+"%",`below the ${esc(m.recordDate)} record`],[m.repo.toFixed(2)+"%","RBI repo rate"]
+ ].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${k[1]}</span></div>`).join("");
+ document.getElementById("asof").textContent=`Prices: ${D.asOf}. Last refreshed ${D.updated.slice(0,16).replace("T"," ")} IST.`;
+ // chart last point
+ const ud=new Date(D.updated.slice(0,10)+"T12:00:00"),d0=new Date("2026-01-05T12:00:00");
+ const day=Math.max(333,Math.round((ud-d0)/864e5));N[N.length-1]=[ "Now",day,m.nifty,"Now"];drawN();
+
+ const T=m.trend;if(T){
+  const c=T.closes.map(x=>x.v),last=m.nifty;let dn=0;for(let i=c.length-1;i>0&&c[i]<c[i-1];i--)dn++;let upn=0;for(let i=c.length-1;i>0&&c[i]>c[i-1];i--)upn++;
+  const ups=c.slice(1).filter((v,i)=>v>c[i]).length,downs=c.length-1-ups;
+  const shortDir=last<T.dma5&&last<T.dma10?"down":last>T.dma5&&last>T.dma10?"up":"side";
+  const medDir=last>T.dma20&&last>T.dma50&&last>T.dma200?"up":last<T.dma50&&last<T.dma200?"down":"side";
+  TREND=medDir==="down"?"down":shortDir==="down"?"pullback":"up";
+  const word={up:"UP",down:"DOWN",side:"SIDEWAYS"};
+  const fromHigh=((1-last/Math.max(...c))*100).toFixed(1);
+  document.getElementById("dirAsOf").textContent=`Market direction · ${D.asOf}`;
+  document.getElementById("dirH").textContent=medDir==="up"&&shortDir==="down"?`Short-term DOWN (a pullback), but the bigger trend is still UP`:medDir==="up"&&shortDir!=="down"?`Market is going UP`:medDir==="down"?`Market is going DOWN`:`Market is moving SIDEWAYS`;
+  const bars=T.closes.map((x,i)=>{const ch=i?((x.v/c[i-1]-1)*100):0;return{d:x.d,ch}}).slice(1);
+  const mx=Math.max(...bars.map(b=>Math.abs(b.ch)),0.5);
+  document.getElementById("dgrid").innerHTML=`
+  <div class="dcard"><span class="lab">Next few days (short term)</span><b class="${shortDir}">${word[shortDir]}</b><span class="small">${downs} of the last ${c.length-1} sessions fell; Nifty is ${fromHigh}% below its 30 Nov high. It's ${last<T.dma5?"below":"above"} its 5-day (${fmt(T.dma5)}) and ${last<T.dma10?"below":"above"} its 10-day average (${fmt(T.dma10)}).</span>
+   <div class="days">${bars.map(b=>`<div><i style="height:${(Math.abs(b.ch)/mx*60+4).toFixed(0)}px;background:${b.ch>=0?"#6ee7a8":"#ff8a80"}"></i><span>${b.ch>=0?"+":""}${b.ch.toFixed(1)}%</span><span style="opacity:.7">${esc(b.d)}</span></div>`).join("")}</div></div>
+  <div class="dcard"><span class="lab">Next 1–3 months (main trend)</span><b class="${medDir}">${word[medDir]}</b><span class="small">Nifty ${fmt(last)} is ${last>T.dma20?"above":"below"} its 20-day (${fmt(T.dma20)}), ${last>T.dma50?"above":"below"} its 50-day (${fmt(T.dma50)}) and ${last>T.dma200?"above":"below"} its 200-day average (${fmt(T.dma200)}). RSI ${T.rsi}: ${T.rsi>70?"overheated":T.rsi<30?"oversold":"neither overheated nor oversold"}.</span></div>
+  <div class="dcard"><span class="lab">How long? Watch these levels</span><b>${fmt(T.weekLow)}–${fmt(T.weekHigh)}</b><span class="small">This week's pivot range, worked out from last week's high, low and close. A close <b style="display:inline;font:inherit;font-weight:700">above ${fmt(T.weekHigh)}</b> means the rally is resuming (next ${fmt(T.upBreak)}). A close <b style="display:inline;font:inherit;font-weight:700">below ${fmt(T.weekLow)}</b> means the dip may run for more days, toward ${fmt(T.downBreak)}.</span></div>`;
+  let v,why;
+  if(medDir==="up"&&shortDir==="down"){v="Buy today? YES, but only in small parts";why=`The main trend is up and this is a normal pullback, so it's a reasonable day to start: invest about one-third of what you planned now, one-third if Nifty dips to ~${fmt(T.weekLow)}–${fmt(T.downBreak)}, and the rest once it closes above ${fmt(T.weekHigh)}. Pick from stocks marked "Buy zone" in the scorecard. Keep SIPs running.`}
+  else if(medDir==="up"){v=dist<3?"Buy today? Only SIP + selective buys":"Buy today? YES, in parts";why=`Trend is up${dist<3?" and the Nifty is close to its record, so don't put in a big lump sum":""}. Buy "Buy zone" stocks in 2–3 parts over the next weeks.`}
+  else if(medDir==="down"){v="Buy today? WAIT (except SIP)";why=`The main trend is down. Keep SIPs, hold cash, and use the staged levels below to buy only after big falls or once the Nifty climbs back above its 50-day average.`}
+  else{v="Buy today? Small amounts only";why="Direction is unclear. Stick to SIPs and very small buys in the top-scored stocks."}
+  document.getElementById("verdict").innerHTML=`<b class="big">${v}</b>${why}<br><span class="small">Best time to place orders: between 12:00 and 2:00 PM IST, with limit orders. Research, not advice.</span>`;
+  const ms2=document.getElementById("mktsrc");if(ms2)ms2.dataset.extra="1";
+ }
+ render();
+ // signal
+ const vix=m.vix;let sig,why;
+ if(dist<5){sig="Near the top: keep SIPs, buy selectively";why=`The Nifty is only ${dist.toFixed(1)}% below its record, so this is not a crash-buying zone. Continue monthly SIPs and only add stocks that are 15%+ below their own 52-week high with strong quality scores.`}
+ else if(dist<10){sig="Mild dip: start buying slowly";why=`The Nifty is ${dist.toFixed(1)}% below its record. Consider a first small tranche alongside SIPs.`}
+ else if(dist<15){sig="Correction: buy tranche 1–2";why=`The Nifty is ${dist.toFixed(1)}% below its record — a proper correction. Quality stocks are on sale.`}
+ else{sig="Crash zone: deploy reserves in stages";why=`The Nifty is ${dist.toFixed(1)}% below its record. Historically the best long-term entry points, but buy in stages.`}
+ why+=` India VIX is ${vix} (${vix<14?"calm":vix<20?"normal":"fearful — often a better time to buy"}). Repo at ${m.repo}%: ${esc(m.repoNote)}.`;
+ document.getElementById("sig").textContent=sig;document.getElementById("sigWhy").textContent=why;
+ const meter=[["Distance from top",Math.min(dist/20*100,100),dist.toFixed(1)+"%"],["Fear (India VIX)",Math.min((vix-10)/20*100,100),String(vix)],["Position in range",Math.max(0,Math.min(100,(m.nifty-m.support)/(m.resistance-m.support)*100)),fmt(m.support)+"–"+fmt(m.resistance)]];
+ document.getElementById("meter").innerHTML=meter.map(r=>`<div><span>${r[0]}</span><div class="bar"><i style="width:${Math.max(r[1],2).toFixed(0)}%"></i></div><b>${esc(r[2])}</b></div>`).join("");
+ document.getElementById("tranches").innerHTML=[10,15,20].map(p=>{const lv=m.record*(1-p/100);return`<div class="${m.nifty<=lv?"on":""}"><span class="small">−${p}%</span><b>${fmt(Math.round(lv))}</b><span class="small">${m.nifty<=lv?"Reached":"Not yet"}</span></div>`}).join("");
+ // mix
+ const mix=dist<5?[["Nifty ETF SIP",50,"#b8f5d0"],["Top-scored stocks",20,"#7fd8a6"],["Gold ETF",15,"#f2d27a"],["Cash for dips",15,"#d9d9d9"]]:dist<15?[["Nifty ETF SIP",50,"#b8f5d0"],["Top-scored stocks",30,"#7fd8a6"],["Gold ETF",10,"#f2d27a"],["Cash for dips",10,"#d9d9d9"]]:[["Nifty ETF SIP",55,"#b8f5d0"],["Top-scored stocks",35,"#7fd8a6"],["Gold ETF",10,"#f2d27a"],["Cash for dips",0,"#d9d9d9"]];
+ document.getElementById("mix").innerHTML=mix.filter(x=>x[1]).map(x=>`<span style="width:${x[1]}%;background:${x[2]}">${x[1]}%</span>`).join("");
+ document.getElementById("mixTxt").textContent=mix.filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}%`).join(" · ")+". Shifts toward stocks as the market falls. Illustration only.";
+ const amt=document.getElementById("amt");let a=10000;try{a=+localStorage.getItem("amt")||10000}catch(e){}amt.value=a;
+ const showAmt=()=>{const v=Math.max(0,+amt.value||0);try{localStorage.setItem("amt",v)}catch(e){}document.getElementById("mixAmt").innerHTML=mix.filter(x=>x[1]).map(x=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${x[0]}</span><b style="white-space:nowrap">₹${fmt(Math.round(v*x[1]/100))}</b></div>`).join("")};
+ amt.addEventListener("input",showAmt);showAmt();
+ // etfs
+ document.querySelector("#etft tbody").innerHTML=D.etfs.map(e=>`<tr><td><a href="${url(e.u)}"><b>${esc(e.t)}</b></a><br><span class="small mute">${esc(e.n)}</span></td><td style="white-space:normal">${esc(e.what)}</td><td class="n">${e.p==null?"—":fmt(e.p)}${e.chg==null?"":`<br><span class="small" style="color:${e.chg>=0?"var(--grn)":"var(--red)"}">${e.chg>=0?"+":""}${e.chg}%</span>`}</td><td>${e.p==null?"unavailable":esc(e.d)}</td><td>${esc(e.exp)||"—"}</td></tr>`).join("");
+
+ const g=D.metals||{};const ch=v=>v==null?"":` <span class="small" style="color:${v>=0?"var(--grn)":"var(--red)"}">${v>=0?"+":""}${v}%</span>`;
+ document.getElementById("goldbox").innerHTML=g.gold10g?`<h3>Gold &amp; silver (live)</h3><span class="small">Gold, 24K equivalent per 10 g</span><b class="big">₹${fmt(g.gold10g)}${ch(g.goldChg)}</b><p class="small">22K equivalent: ₹${fmt(g.gold22_10g)} · Silver: ₹${fmt(g.silverKg)}/kg${ch(g.silverChg)} · USD/INR ${m.usdinr??"—"}</p><p class="small mute">${esc(g.note)}</p><p class="small"><b>Why hold some gold?</b> It often rises when stocks fall (war, inflation, weak rupee). 10–15% of a portfolio is a common hedge. Gold ETFs avoid making charges and purity worries.</p>`:`<h3>Gold &amp; silver</h3><p>Live gold data didn't load. Try Refresh.</p>`;
+ // news
+ const net=D.news.reduce((a,n)=>a+n.sent,0),pct=D.news.length?50+net/D.news.length*50:50;
+ document.getElementById("sentH").textContent=`News and sentiment: ${pct>=58?"positive":pct<=42?"negative":"mixed"}`;
+ document.getElementById("sentBar").style.width=pct.toFixed(0)+"%";
+ document.getElementById("sentVal").textContent=`${D.news.filter(n=>n.sent>0).length}+ / ${D.news.filter(n=>n.sent<0).length}−`;
+ const ago=ts=>{if(!ts)return"";const h=(Date.now()-ts)/36e5;return h<1?Math.max(1,Math.round(h*60))+" min ago":h<24?Math.round(h)+" h ago":Math.round(h/24)+" d ago"};
+ document.getElementById("newsl").innerHTML=D.news.length?D.news.map(n=>`<li><span class="small mute">${ago(n.ts)}</span><div><a href="${url(n.u)}"><b>${esc(n.h)}</b></a><br><span class="small">${n.tags&&n.tags.length?esc(n.tags.join(", "))+" · ":""}${esc(n.src)}</span></div><span class="pill ${n.sent>0?"pos":n.sent<0?"neg":""}">${n.sent>0?"Positive":n.sent<0?"Negative":"Neutral"}</span></li>`).join(""):`<li>News feeds didn't load. Try Refresh.</li>`;
+ document.getElementById("log").innerHTML=D.log.slice(-10).reverse().map(l=>`<li><b>${esc(l.d)}</b>: ${esc(l.m)}</li>`).join("");
+ const ms=document.getElementById("mktsrc");if(ms)ms.innerHTML=[...m.src,...((m.trend&&m.trend.src)||[])].map(x=>`<li><a href="${url(x.u)}">${esc(x.t)}</a></li>`).join("");
+}
+const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>r.json()).catch(()=>null);
+async function load(){
+ const asof=document.getElementById("asof");asof.textContent="Loading live market data…";
+ const F=await getJ("fundamentals.json");
+ if(!F){asof.textContent="Couldn't load fundamentals.json.";return}
+ const syms=F.stocks.map(s=>s.t).join(",");
+ const [M,Q,N]=await Promise.all([getJ("api/market"),getJ("api/quotes?symbols="+encodeURIComponent(syms)),getJ("api/news")]);
+ const status=[];
+ if(!M||!M.ok){asof.textContent="Live market data is unavailable right now (the free data source may be busy). Showing the last saved prices; try Refresh in a few minutes.";status.push("Market data: unavailable")}
+ const q=(Q&&Q.quotes)||{};let live=0;
+ const stocks=F.stocks.map(s=>{const L=q[s.t];if(L&&!L.error&&L.p){live++;const k=s.p/L.p;return{...s,p:L.p,hi:L.hi,lo:L.lo,pe:+(s.pe/k).toFixed(1),dy:+(s.dy*k).toFixed(2),chg:L.chg}}return{...s,chg:null,stale:true}});
+if(M&&M.ok)status.push("Market data: live from Yahoo Finance");
+ status.push(`Stock prices: ${live} of ${F.stocks.length} live`);
+ const names=F.stocks.map(s=>[s.t,s.n.split(" (")[0]]);
+ const news=((N&&N.items)||[]).map(n=>({...n,tags:names.filter(([t,nm])=>new RegExp(`\\b(${nm.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}|${t.replace(/[^A-Z]/g,"")})\\b`,"i").test(n.h)).map(x=>x[1]).slice(0,3)}));
+ status.push(`News: ${news.length} headlines from free RSS feeds`);
+ const mm=M&&M.ok?M:null;
+ const etfLive=Object.fromEntries(((mm&&mm.etfs)||[]).map(e=>[e.t,e]));
+ const D={
+  updated:new Date(Date.now()+19800e3).toISOString().slice(0,16)+"+05:30",asOf:mm?mm.asOf:"last saved data",
+  market:mm?{...mm,repo:F.macro.repo,repoNote:F.macro.repoNote,support:mm.trend.dayS1,resistance:mm.trend.dayR1,src:[...mm.sources,{t:"RBI repo rate (Moneylife)",u:F.macro.repoSrc}]}:null,
+  stocks,stocksSrc:F.src,
+  etfs:F.etfs.map(e=>({...e,...(etfLive[e.t]||{p:null})})),
+  metals:mm?mm.metals:{},news,
+  log:status.map(m=>({d:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),m}))
+ };
+ if(!D.market){S=stocks.map(o=>[o.t,o.n,o.s,o.p,o.hi,o.lo,o.pe,o.q,o.qt,o.g,o.dy]);render();return}
+ boot(D);
+ const dist=(1-D.market.nifty/D.market.record)*100;
+ document.getElementById("headline").textContent=dist<3?`Nifty is ${dist.toFixed(1)}% from its record high. Bargains are in the stocks that haven't recovered.`:dist<10?`Nifty is ${dist.toFixed(1)}% below its record: a mild dip.`:`Nifty is ${dist.toFixed(1)}% below its record: quality stocks are on sale.`;
+}
+load();
+document.getElementById("refresh")?.addEventListener("click",()=>location.reload());
+
+const chips=["Why did the market move today?","Latest results and outlook for Coal India","Is Infosys a good long-term buy now?","Which sectors benefit if crude falls?","Explain today's FII and DII flows"];
+document.getElementById("chips").innerHTML=chips.map((c,i)=>`<button data-c="${i}" style="min-height:36px;font-weight:500">${esc(c)}</button>`).join("");
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){document.getElementById("q").value=chips[+b.dataset.c]}});
+try{document.getElementById("code").value=localStorage.getItem("code")||""}catch(e){}
+const showAns=(el,j)=>{el.hidden=false;if(!j||!j.ok){el.textContent=(j&&j.error)||"Something went wrong. Try again.";return}
+ el.innerHTML=esc(j.text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+(j.sources&&j.sources.length?`<p class="small"><b>Sources:</b> ${j.sources.map(x=>`<a href="${url(x.u)}">${esc(x.t)}</a>`).join(" · ")}</p>`:"")};
+document.getElementById("askBtn").addEventListener("click",async e=>{const q=document.getElementById("q").value.trim(),code=document.getElementById("code").value;const el=document.getElementById("ans");if(!q){el.hidden=false;el.textContent="Type a question first.";return}
+ try{localStorage.setItem("code",code)}catch(_){}
+ e.target.disabled=true;el.hidden=false;el.textContent="Claude is searching the web… (10–40 seconds)";
+ const j=await fetch("api/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q,code})}).then(r=>r.json()).catch(()=>null);
+ showAns(el,j);e.target.disabled=false});
+document.getElementById("briefBtn").addEventListener("click",async e=>{const el=document.getElementById("brief");e.target.disabled=true;el.hidden=false;el.textContent="Loading today's brief…";
+ const j=await fetch("api/ask?brief=1").then(r=>r.json()).catch(()=>null);showAns(el,j);e.target.disabled=false});
+document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(document.getElementById("code").textContent);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the code to copy"}});
+}</script>
+</body></html>

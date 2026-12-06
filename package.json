@@ -1,0 +1,8 @@
+{
+  "name": "nifty-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Indian stock market playbook: live free market data, news sentiment, 50-stock scorecard, optional Claude research.",
+  "engines": { "node": ">=18" }
+}
