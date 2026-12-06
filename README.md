@@ -5,7 +5,7 @@ A website for learning and tracking the Indian stock market. It gets its data li
 - **Live, free data on every visit:** Nifty, Sensex, Bank Nifty, India VIX, 50 large-cap stocks, ETFs, gold, silver, USD/INR and Brent crude, from Yahoo Finance's public chart data. Prices may lag by about 15 minutes.
 - **Trend signals calculated live:** 5, 10, 20, 50 and 200-day moving averages, 14-day RSI and weekly pivot levels, which drive the "Up or down?" panel and the "Buy today?" calls.
 - **News:** headlines from Economic Times, Livemint, Business Standard, Moneycontrol and Google News RSS feeds, each tagged with a rough sentiment.
-- **Claude (optional):** deeper research on any question, plus a daily brief, using live web search through the Claude API.
+- **Claude:** one tap opens your question in the Claude app, with today's numbers attached, for live, sourced research.
 
 You deploy it once. Nothing has to be pushed to GitHub each day.
 
@@ -36,16 +36,11 @@ vercel --prod   # publish to your live link
 
 Your site is now live at `https://<project>.vercel.app`, and the free data works straight away.
 
-## Turn on Claude (optional)
+## Ask Claude (free with your Claude account)
 
-1. Get an API key at https://console.anthropic.com (this is paid per use). Set a monthly spending limit there.
-2. In Vercel, go to **Project → Settings → Environment Variables** and add:
-   - `ANTHROPIC_API_KEY`: your key (required)
-   - `ACCESS_CODE`: any password, so strangers can't use up your credits through the Ask box (recommended)
-   - `CLAUDE_MODEL`: optional. The default is `claude-sonnet-5-5`; use `claude-haiku-5-5` for cheaper answers.
-3. Redeploy: **Deployments → … → Redeploy**.
+The **Ask in Claude** and **Get today's brief in Claude** buttons open claude.ai (or the Claude app) with your question already typed in, along with today's market numbers. No API key or extra cost is needed. As a backup, the question is also copied to your clipboard, so you can paste it if Claude opens empty.
 
-The daily brief is cached at Vercel's edge for 6 hours, so Claude is called only a few times a day for it, however many times you open the page.
+`api/ask.js` is kept for later: if you ever add an `ANTHROPIC_API_KEY`, the site could show answers on the page itself.
 
 ## Keeping it accurate
 

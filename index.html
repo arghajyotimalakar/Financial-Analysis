@@ -125,16 +125,16 @@ table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1
 <h3 style="margin-top:24px">Data status</h3>
 <ul id="log" class="small"></ul>
 </div></section>
-<style>.ask textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}.ans{white-space:pre-wrap;background:var(--card);border-radius:6px;padding:16px;margin-top:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}</style>
+<style>.ask textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}.ans{white-space:pre-wrap;background:var(--card);border-radius:6px;padding:16px;margin-top:12px}.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}.btnlink:focus-visible{outline:3px solid var(--grn);outline-offset:2px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}</style>
 <section class="band ask" id="ask"><div class="wrap grid2">
 <div><h2>Ask Claude for deeper research</h2>
-<p>Claude searches the web live and answers with sources: a stock's latest results, why the market moved today, what a news item means for you.</p>
+<p>Your question opens in the Claude app with today's market numbers attached. Claude searches the web live and answers with sources, using your own Claude account at no extra cost.</p>
 <div class="chips" id="chips"></div>
 <label for="q" class="small">Your question</label>
 <textarea id="q" placeholder="Is Infosys a good long-term buy after the 2026 fall?"></textarea>
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><input id="code" type="password" placeholder="Access code (if set)" style="font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);max-width:220px"><button id="askBtn" aria-pressed="true">Ask Claude</button></div>
-<div id="ans" class="ans" hidden></div></div>
-<div><h3>Today's brief from Claude</h3><p class="small mute">Written by Claude from a fresh web search, refreshed about every 6 hours.</p><button id="briefBtn">Show today's brief</button><div id="brief" class="ans" hidden></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><a id="askLink" class="btnlink" href="https://claude.ai/new" target="_blank" rel="noopener">Ask in Claude</a><span class="small mute" id="askNote"></span></div>
+</div>
+<div><h3>Today's brief from Claude</h3><p class="small mute">Opens Claude with a ready-made request for today's market summary: key numbers, top 5 news, and what to watch.</p><a id="briefLink" class="btnlink" href="https://claude.ai/new" target="_blank" rel="noopener">Get today's brief in Claude</a></div>
 </div></section>
 <style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.why div{border-top:2px solid var(--ink);padding-top:10px}</style>
 <section class="band"><div class="wrap">
@@ -225,7 +225,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div><b>Trend signals</b><br>5/10/20/50/200-day averages, 14-day RSI and pivot levels are calculated from Nifty's daily closes, so the "Up or down?" panel is always current.</div>
 <div><b>News</b><br>Latest headlines from Economic Times, Livemint, Business Standard, Moneycontrol and Google News feeds, each tagged positive or negative.</div>
 <div><b>Fundamentals</b><br>Quality, growth and earnings from Screener.in, kept in <code>fundamentals.json</code>. P/E and dividend yield move with the live price; refresh the file each quarter after results.</div>
-<div><b>Claude</b><br>Only when you ask: deep research on a stock or news item, and a daily brief, using live web search.</div>
+<div><b>Claude</b><br>The Ask box opens your question in the Claude app with today's numbers attached, so you get live, sourced research with your own Claude account.</div>
 </div>
 <p class="small mute">Never let any app place trades automatically. This site only reads data.</p>
 <button id="copy" hidden>Copy</button><pre id="code" hidden></pre>
@@ -415,6 +415,7 @@ if(M&&M.ok)status.push("Market data: live from Yahoo Finance");
  };
  if(!D.market){S=stocks.map(o=>[o.t,o.n,o.s,o.p,o.hi,o.lo,o.pe,o.q,o.qt,o.g,o.dy]);render();return}
  boot(D);
+ try{const m=D.market;window.__setCtx(`${m.asOf}: Nifty ${m.nifty} (${m.niftyChg}%), Sensex ${m.sensex}, Bank Nifty ${m.bankNifty}, India VIX ${m.vix}, USD/INR ${m.usdinr}, Brent $${m.brent}`)}catch(_){}
  const dist=(1-D.market.nifty/D.market.record)*100;
  document.getElementById("headline").textContent=dist<3?`Nifty is ${dist.toFixed(1)}% from its record high. Bargains are in the stocks that haven't recovered.`:dist<10?`Nifty is ${dist.toFixed(1)}% below its record: a mild dip.`:`Nifty is ${dist.toFixed(1)}% below its record: quality stocks are on sale.`;
 }
@@ -422,18 +423,21 @@ load();
 document.getElementById("refresh")?.addEventListener("click",()=>location.reload());
 
 const chips=["Why did the market move today?","Latest results and outlook for Coal India","Is Infosys a good long-term buy now?","Which sectors benefit if crude falls?","Explain today's FII and DII flows"];
+let CTX="";
+const ctxLine=()=>CTX?`\n\nContext from my tracker (${CTX})`:"";
+const claudeUrl=t=>"https://claude.ai/new?q="+encodeURIComponent(t);
+const qEl=document.getElementById("q"),askLink=document.getElementById("askLink");
+const askText=()=>`${qEl.value.trim()||qEl.placeholder}\n\nI'm a beginner investor in the Indian stock market (NSE/BSE). Please search the web for the latest information, give exact numbers with dates, explain risks in simple English, and list your sources.${ctxLine()}`;
+const briefText=()=>`Search the web and write today's Indian stock market brief (IST): 1) one-line market mood, 2) Nifty, Sensex, Bank Nifty, India VIX, FII/DII flows, crude and rupee with dates, 3) the 5 most important market news items from the last 24 hours, with which sectors/stocks each affects and whether positive or negative, 4) what to watch tomorrow. Simple English, with sources.${ctxLine()}`;
+const updLinks=()=>{askLink.href=claudeUrl(askText());document.getElementById("briefLink").href=claudeUrl(briefText())};
 document.getElementById("chips").innerHTML=chips.map((c,i)=>`<button data-c="${i}" style="min-height:36px;font-weight:500">${esc(c)}</button>`).join("");
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){document.getElementById("q").value=chips[+b.dataset.c]}});
-try{document.getElementById("code").value=localStorage.getItem("code")||""}catch(e){}
-const showAns=(el,j)=>{el.hidden=false;if(!j||!j.ok){el.textContent=(j&&j.error)||"Something went wrong. Try again.";return}
- el.innerHTML=esc(j.text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+(j.sources&&j.sources.length?`<p class="small"><b>Sources:</b> ${j.sources.map(x=>`<a href="${url(x.u)}">${esc(x.t)}</a>`).join(" · ")}</p>`:"")};
-document.getElementById("askBtn").addEventListener("click",async e=>{const q=document.getElementById("q").value.trim(),code=document.getElementById("code").value;const el=document.getElementById("ans");if(!q){el.hidden=false;el.textContent="Type a question first.";return}
- try{localStorage.setItem("code",code)}catch(_){}
- e.target.disabled=true;el.hidden=false;el.textContent="Claude is searching the web… (10–40 seconds)";
- const j=await fetch("api/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q,code})}).then(r=>r.json()).catch(()=>null);
- showAns(el,j);e.target.disabled=false});
-document.getElementById("briefBtn").addEventListener("click",async e=>{const el=document.getElementById("brief");e.target.disabled=true;el.hidden=false;el.textContent="Loading today's brief…";
- const j=await fetch("api/ask?brief=1").then(r=>r.json()).catch(()=>null);showAns(el,j);e.target.disabled=false});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){qEl.value=chips[+b.dataset.c];updLinks()}});
+qEl.addEventListener("input",updLinks);
+const copyBackup=t=>{try{navigator.clipboard.writeText(t).then(()=>{document.getElementById("askNote").textContent="Question also copied: if Claude opens empty, paste it in."}).catch(()=>{})}catch(_){}};
+askLink.addEventListener("click",()=>copyBackup(askText()));
+document.getElementById("briefLink").addEventListener("click",()=>copyBackup(briefText()));
+updLinks();
+window.__setCtx=c=>{CTX=c;updLinks()};
 document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(document.getElementById("code").textContent);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the code to copy"}});
 }</script>
 </body></html>
